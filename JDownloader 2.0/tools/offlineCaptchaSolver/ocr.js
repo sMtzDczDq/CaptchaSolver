@@ -11,7 +11,8 @@ var black = Jimp.rgbaToInt(0, 0, 0, 255);
 const darknetExec = (process.platform === 'win32' ? 'darknet_no_gpu.exe' : './darknet');
 
 var what2Scan = process.argv[2] || "keep2share.cc"; //Start parameter
-var inputPic = 'input.gif';
+//var inputPic = 'input.gif';
+var inputPic = process.argv[3]
 //inputPic = 'c2.PNG';
 console.log("Running ->", what2Scan);
 
@@ -335,12 +336,12 @@ function getFilejoker(file, callback) {
     }
 
     const kernels =
-    {
-        emboss: [[-2, -1, 0], [-1, 1, 1], [0, 1, 2]],
-        edgedetect: [[0, 1, 0], [1, -4, 1], [0, 1, 0]],
-        edgeenhance: [[0, 0, 0], [-1, 1, 0], [0, 0, 0]],
-        blur: [[0.0625, 0.125, 0.0625], [0.125, 0.25, 0.125], [0.0625, 0.125, 0.0625]],
-        // equivalent to {name: "blur", kernel: [[1/16, 1/8, 1/16],[1/8, 1/4, 1/8], [1/16, 1/8, 1/16]]},
-        sharpen: [[0, -1, 0], [-1, 5, -1], [0, -1, 0]]
-    }
+        {
+            emboss: [[-2, -1, 0], [-1, 1, 1], [0, 1, 2]],
+            edgedetect: [[0, 1, 0], [1, -4, 1], [0, 1, 0]],
+            edgeenhance: [[0, 0, 0], [-1, 1, 0], [0, 0, 0]],
+            blur: [[0.0625, 0.125, 0.0625], [0.125, 0.25, 0.125], [0.0625, 0.125, 0.0625]],
+            // equivalent to {name: "blur", kernel: [[1/16, 1/8, 1/16],[1/8, 1/4, 1/8], [1/16, 1/8, 1/16]]},
+            sharpen: [[0, -1, 0], [-1, 5, -1], [0, -1, 0]]
+        }
 }
