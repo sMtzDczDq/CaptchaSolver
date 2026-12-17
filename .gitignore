@@ -152,3 +152,6 @@ dist
 .pnp.*
 /solver/.idea/
 .idea/
+/generated/
+/linuxreports/
+/reports/
